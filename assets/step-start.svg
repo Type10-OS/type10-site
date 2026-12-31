@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -7 108 98" width="1080" height="980" role="img" aria-label="The display is on and shows four apps">
+<defs><clipPath id="c"><rect x="-34.2" y="3.25" width="68.4" height="76.1" rx="6"/></clipPath><linearGradient id="s" x2="0" y2="1"><stop stop-color="#9bc8ea"/><stop offset="1" stop-color="#fafcfd"/></linearGradient></defs>
+<rect x="-37.5" y="0" width="75" height="117.8" rx="8.9" fill="#0d1d30"/>
+<g clip-path="url(#c)"><rect x="-35" y="3" width="70" height="77" fill="url(#s)"/><g fill="#0b1a2a"><circle cx="-21" cy="67.5" r="3.6"/><circle cx="-7" cy="67.5" r="3.6"/><circle cx="7" cy="67.5" r="3.6"/><circle cx="21" cy="67.5" r="3.6"/></g></g>
+<circle cx="-29.2" cy="8.3" r="2.2" fill="#0d1d30"/>
+<rect x="37.3" y="72.2" width="1.7" height="8.5" rx=".6" fill="#d3132b"/>
+<path fill="#3b6890" d="M-34.2 83h6.2v6.65h-6.2ZM-27.33 83h6.2v6.65h-6.2ZM-20.47 83h6.2v6.65h-6.2ZM-13.6 83h6.2v6.65h-6.2ZM-6.73 83h6.2v6.65h-6.2ZM0.13 83h6.2v6.65h-6.2ZM7 83h6.2v6.65h-6.2ZM13.87 83h6.2v6.65h-6.2ZM20.73 83h6.2v6.65h-6.2ZM27.6 83h6.2v6.65h-6.2ZM-34.2 90.7h6.2v6.65h-6.2ZM-27.33 90.7h6.2v6.65h-6.2ZM-20.47 90.7h6.2v6.65h-6.2ZM-13.6 90.7h6.2v6.65h-6.2ZM-6.73 90.7h6.2v6.65h-6.2ZM0.13 90.7h6.2v6.65h-6.2ZM7 90.7h6.2v6.65h-6.2ZM13.87 90.7h6.2v6.65h-6.2ZM20.73 90.7h6.2v6.65h-6.2ZM27.6 90.7h6.2v6.65h-6.2Z"/>
+</svg>

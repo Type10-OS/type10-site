@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -7 108 98" width="1080" height="980" role="img" aria-label="An open padlock on the display, and a ring around the red side key">
+<defs><clipPath id="c"><rect x="-34.2" y="3.25" width="68.4" height="76.1" rx="6"/></clipPath></defs>
+<rect x="-37.5" y="0" width="75" height="117.8" rx="8.9" fill="#0d1d30"/>
+<g clip-path="url(#c)"><rect x="-35" y="3" width="70" height="77" fill="#f4f8fa"/><g fill="none" stroke="#0b1a2a" stroke-width="2.6" stroke-linecap="round"><path d="M-7.5 36V27.5a7.5 7.5 0 0 1 14.6-2.4"/></g><rect x="-12" y="36" width="24" height="20" rx="3.6" fill="#0b1a2a"/><path d="M0 43.4v5.2" stroke="#f4f8fa" stroke-width="2.6" stroke-linecap="round"/></g>
+<circle cx="-29.2" cy="8.3" r="2.2" fill="#0d1d30"/>
+<rect x="37.3" y="72.2" width="1.7" height="8.5" rx=".6" fill="#d3132b"/><rect x="34.75" y="69.4" width="6.8" height="14.1" rx="3.4" fill="none" stroke="#d3132b" stroke-width="1"/>
+<path fill="#3b6890" d="M-34.2 83h6.2v6.65h-6.2ZM-27.33 83h6.2v6.65h-6.2ZM-20.47 83h6.2v6.65h-6.2ZM-13.6 83h6.2v6.65h-6.2ZM-6.73 83h6.2v6.65h-6.2ZM0.13 83h6.2v6.65h-6.2ZM7 83h6.2v6.65h-6.2ZM13.87 83h6.2v6.65h-6.2ZM20.73 83h6.2v6.65h-6.2ZM27.6 83h6.2v6.65h-6.2ZM-34.2 90.7h6.2v6.65h-6.2ZM-27.33 90.7h6.2v6.65h-6.2ZM-20.47 90.7h6.2v6.65h-6.2ZM-13.6 90.7h6.2v6.65h-6.2ZM-6.73 90.7h6.2v6.65h-6.2ZM0.13 90.7h6.2v6.65h-6.2ZM7 90.7h6.2v6.65h-6.2ZM13.87 90.7h6.2v6.65h-6.2ZM20.73 90.7h6.2v6.65h-6.2ZM27.6 90.7h6.2v6.65h-6.2Z"/>
+</svg>

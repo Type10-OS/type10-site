@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Install Type10 OS</title>
+<meta name="description" content="How to install Type10 OS on a Titan 2 Elite from Windows, macOS or Linux, update it, and go back to the original software.">
+<meta property="og:title" content="Install Type10 OS">
+<meta property="og:image" content="https://type10.org/assets/share.png">
+<meta name="theme-color" content="#9bc8ea">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/MonaSansVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header><div class="wrap top">
+  <a class="brand" href="index.html" aria-label="Type10 OS home page">Type10 OS<i></i></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="install.html" aria-current="page">Install</a></li>
+      <li><a href="develop.html">Develop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="https://github.com/Type10-OS">Source</a></li>
+    </ul>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="sky"><div class="wrap page-head">
+  <h1>Install Type10 OS</h1>
+  <p class="lead">For the Titan 2 Elite with a QWERTY keyboard and firmware V02.00.09. Installation requires a computer and a USB data cable.</p>
+  <p class="actions"><a class="button" href="https://github.com/Type10-OS/titan2elite/releases">Download</a></p>
+</div></div>
+
+<div class="wrap guide">
+<nav class="toc" aria-labelledby="h-toc">
+  <p id="h-toc">On this page</p>
+  <ul>
+    <li><a href="#prepare">Prepare</a></li>
+    <li><a href="#unlock">Unlock</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#updates">Update</a></li>
+    <li><a href="#stock">Restore the original software</a></li>
+    <li><a href="#after">First things to do</a></li>
+    <li><a href="#help">Help</a></li>
+    <li><a href="#limits">Limits and risks</a></li>
+  </ul>
+</nav>
+
+<div class="text">
+<div class="by-system">
+<fieldset class="choice">
+  <legend class="unseen">Operating system of the computer</legend>
+  <label><input type="radio" name="system" id="win" autocomplete="off" checked>Windows</label>
+  <label><input type="radio" name="system" id="mac" autocomplete="off">macOS</label>
+  <label><input type="radio" name="system" id="lin" autocomplete="off">Linux</label>
+</fieldset>
+
+<section id="steps" aria-labelledby="h-steps">
+<h2 id="h-steps">Installation</h2>
+<p>Installing Type10 OS erases everything on the phone. Read the whole page first, including <a href="#limits">Limits and risks</a>. The <a href="#stock">original software can be restored</a> later.</p>
+<p>The installation has been tested on Linux, except for unlocking with firmware V02.00.09. It is untested on Windows and macOS. <a href="https://github.com/Type10-OS/titan2elite/issues/new?template=test-report.yml">Test reports</a> are welcome.</p>
+<ol class="steps">
+  <li id="prepare"><div>
+    <h3>Prepare</h3>
+    <ul class="list">
+      <li>Check the firmware version in <em>Settings, About phone</em>. If it is older than V02.00.09, update it under <em>System update</em> and leave the phone on for a few minutes so that the update can finish. If it is newer, continue only if the release notes list that version.</li>
+      <li>Back up your data and charge the phone to more than 50&nbsp;%.</li>
+      <li>Optional: <a href="https://github.com/Type10-OS/titan2elite/blob/main/docs/install.md#get-the-stock-image">download the original software</a> (3.5&nbsp;GB) while it is available from Unihertz.</li>
+      <li>In <em>About phone</em>, tap <em>Build number</em> seven times to show the developer options. Then turn on <em>OEM unlocking</em> and <em>USB debugging</em> in <em>Settings, System, Developer options</em>.</li>
+      <li>On the computer, download <code>Type10-OS-…-titan2elite.zip</code> from the <a href="https://github.com/Type10-OS/titan2elite/releases">download page</a>, and Google’s <a href="https://developer.android.com/tools/releases/platform-tools">platform-tools</a>. Unpack both (about 4&nbsp;GB) and move <code>system.img</code> into the <code>platform-tools</code> folder, next to <code>adb</code>.</li>
+      <li class="win"><b class="for">Windows:</b> Open the <code>platform-tools</code> folder, type <code>cmd</code> into its address bar and press Enter to open a command line.</li>
+      <li class="mac"><b class="for">macOS:</b> Right-click the <code>platform-tools</code> folder and choose <em>Services, New Terminal at Folder</em>.</li>
+      <li class="lin"><b class="for">Linux:</b> Open a terminal in the <code>platform-tools</code> folder.</li>
+      <li>Connect the phone directly to the computer with a USB data cable, not through a hub.</li>
+    </ul>
+    <p class="quiet">To verify the download, open a command line in the folder that contains the ZIP file and enter this command, replacing <code>FILE.zip</code> with the actual file name: <code class="win">certutil -hashfile FILE.zip SHA256</code><code class="mac">shasum -a 256 FILE.zip</code><code class="lin">sha256sum FILE.zip</code>. The result must match <code>SHA256SUMS</code> on the download page.</p>
+    <p>Enter the commands one line at a time and wait for each to finish. <span class="nix">On macOS and Linux, also type <code>./</code> before any command given within the text.</span></p>
+  </div></li>
+  <li id="unlock"><div>
+    <h3>Unlock the phone <span class="tag">Erases the phone</span></h3>
+    <div class="win"><b class="for">Windows</b><pre><code>adb reboot bootloader</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./adb reboot bootloader</code></pre></div>
+    <p>If the phone asks whether to allow USB debugging, accept and enter the line again. The phone then restarts into the bootloader, a plain screen with text.</p>
+    <p>The next line erases the phone. Within five seconds of entering it, press the red side key below the power key. The phone asks for Volume Up instead, which has no effect on this model.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot flashing unlock</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot flashing unlock</code></pre></div>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot getvar unlocked</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot getvar unlocked</code></pre></div>
+    <p>The answer must be <code>unlocked: yes</code>. If it is <code>no</code>, the key was not pressed in time, even if the unlock command ended in <code>OKAY</code>. Enter <code>fastboot flashing unlock</code> again and press the red side key within five seconds. If it still says <code>no</code>, or unlocking ends in <code>FAILED</code>, enter <code>fastboot reboot</code>, check that <em>OEM unlocking</em> is on, and start this step again.</p>
+    <p class="win">If the computer does not find the phone, or keeps showing <em>waiting for any device</em>, see <a href="#no-device">Windows does not find the phone</a>.</p>
+  </div></li>
+  <li id="install"><div>
+    <h3>Install Type10 OS</h3>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot reboot fastboot</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot reboot fastboot</code></pre></div>
+    <p>The phone shows a menu titled <em>fastbootd</em>. If the computer is still waiting after a minute, unplug the cable and plug it in again<span class="win">; fastbootd may need <a href="#no-device">its own driver</a></span>.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot getvar snapshot-update-status</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot getvar snapshot-update-status</code></pre></div>
+    <p>Continue only if the answer is <code>none</code>.</p>
+    <details><summary>What to do if the answer is not “none”</summary>
+    <p>The phone has not finished its last software update. Let it start normally, go through the setup, and leave it on for a few minutes:</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot reboot</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot reboot</code></pre></div>
+    <p>Then turn on <em>USB debugging</em> again as in <a href="#prepare">Prepare</a>, return to the fastbootd menu with the command below and repeat <code>fastboot getvar snapshot-update-status</code>:</p>
+    <div class="win"><b class="for">Windows</b><pre><code>adb reboot fastboot</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./adb reboot fastboot</code></pre></div>
+    </details>
+    <div class="win"><b class="for">Windows</b><pre><code>for %s in (a b) do @for %p in (system system_ext product vendor vendor_dlkm system_dlkm odm_dlkm) do @fastboot delete-logical-partition %p_%s-cow</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>for p in {system,system_ext,product,vendor,vendor_dlkm,system_dlkm,odm_dlkm}_{a,b}-cow; do ./fastboot delete-logical-partition $p; done</code></pre></div>
+    <p>This command frees space by removing leftovers from the last firmware update. It answers <code>OKAY</code> for each name, even if there was nothing to remove.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot flash system system.img</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot flash system system.img</code></pre></div>
+    <p>This writes the system and takes a few minutes. Keep the cable connected. The message <em>Invalid sparse file format</em> is normal. If a line says <code>FAILED</code>, see <a href="#cut-off">The installation was interrupted</a>.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot -w</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot -w</code></pre></div>
+    <p>This erases the data of the old system. Messages about <code>cache</code> and a raw file system are normal.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot reboot</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot reboot</code></pre></div>
+    <p>The first start of Type10 OS takes up to 10 minutes. A warning about the unlocked bootloader at each start is normal. If the phone stays in the fastbootd menu, choose <em>Reboot system now</em>.</p>
+  </div></li>
+</ol>
+</section>
+
+<section id="updates" aria-labelledby="h-updates">
+<h2 id="h-updates">Install an update</h2>
+<p>The release notes say whether your apps and data stay on the phone. Make a backup in any case. Then put the new <code>system.img</code> into the <code>platform-tools</code> folder, turn on <em>USB debugging</em> and connect the phone. If it asks whether to allow USB debugging, accept and enter the first line again.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>adb reboot fastboot</code>
+<code>fastboot flash system system.img</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./adb reboot fastboot</code>
+<code>./fastboot flash system system.img</code></pre></div>
+<p>If a line says <code>FAILED</code>, see <a href="#cut-off">The installation was interrupted</a>. If not, restart the phone:</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot reboot</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot reboot</code></pre></div>
+<p>Security fixes come with new versions of Type10 OS. The previous version can be restored in the same way, but only if its security patch is not older than that of the installed version.</p>
+</section>
+
+<section id="stock" aria-labelledby="h-stock">
+<h2 id="h-stock">Restore the original software <span class="tag">Erases the phone</span></h2>
+<p>First download the version of the original software that was on the phone before Type10 OS. <a href="https://github.com/Type10-OS/titan2elite/blob/main/docs/install.md#get-the-stock-image">The full guide</a> shows where to find it and how to unpack it. Back up your data, save the unpacked <code>system.img</code> as <code>stock.img</code> in the <code>platform-tools</code> folder, turn on <em>USB debugging</em> and connect the phone. If it asks whether to allow USB debugging, accept and enter the first line again.</p>
+    <div class="win"><b class="for">Windows</b><pre><code>adb reboot fastboot</code>
+<code>fastboot flash system stock.img</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./adb reboot fastboot</code>
+<code>./fastboot flash system stock.img</code></pre></div>
+<p>If a line says <code>FAILED</code>, see <a href="#cut-off">The installation was interrupted</a>. If not, erase the data and restart:</p>
+    <div class="win"><b class="for">Windows</b><pre><code>fastboot -w</code>
+<code>fastboot reboot</code></pre></div>
+    <div class="nix"><b class="for">macOS and Linux</b><pre><code>./fastboot -w</code>
+<code>./fastboot reboot</code></pre></div>
+<p>Leave the bootloader unlocked, because locking it again has not been tested.</p>
+</section>
+</div>
+
+<section id="after" aria-labelledby="h-after">
+<h2 id="h-after">First things to do</h2>
+<dl class="index">
+  <div><dt>Set up the keyboard</dt><dd>Go to <em>Settings, System, Keys &amp; gestures</em> to choose your shortcuts and to change how swiping and the keyboard backlight work.</dd></div>
+  <div><dt>Get your apps</dt><dd>No app store is included. <a class="nb" href="https://f-droid.org/">F-Droid</a> offers open-source apps, including screen readers and Aurora Store, which installs apps from Google Play. Banking and payment apps may refuse to run on a phone with an unlocked bootloader.</dd></div>
+  <div><dt>Turn on notifications</dt><dd>Many apps deliver notifications through Google’s servers. To receive them, turn on device registration and push messages in microG, the included open-source replacement for Google’s services. Both contact Google and are off by default.</dd></div>
+</dl>
+</section>
+
+<section id="help" aria-labelledby="h-help">
+<h2 id="h-help">Help</h2>
+<p>The steps for an interrupted installation and for a system that does not start are untested.</p>
+<div class="faq">
+<details><summary>Windows does not find the phone</summary><p id="no-device">Windows may need a separate driver for each state of the phone: Android, bootloader and fastbootd. If <code>adb</code> does not find the phone or a <code>fastboot</code> command keeps waiting, press Ctrl+C and install the driver.</p><p>Download and unpack <a href="https://developer.android.com/studio/run/win-usb">Google’s USB driver</a>. Right-click the Start button and open the <em>Device Manager</em>. Right-click the phone, which may be listed under <em>Other devices</em>, and choose <em>Update driver, Browse my computer</em>.</p><p>In fastbootd (USB ID <code>18d1:4ee0</code>), select the unpacked folder. In Android and in the bootloader, the phone uses a MediaTek USB ID (<code>0e8d</code>), which Google’s driver does not list. Choose <em>Let me pick, Show All Devices, Have Disk</em>, select <code>android_winusb.inf</code>, then <em>Android ADB Interface</em> for Android or <em>Android Bootloader Interface</em> for the bootloader.</p><p>Then enter the command again. The driver installation has not been tested on Windows yet; <a href="https://github.com/Type10-OS/titan2elite/issues/new?template=test-report.yml">test reports</a> are welcome.</p></details>
+<details><summary>Linux says “no permissions”</summary><p>Install your distribution’s package of udev rules for Android devices, for example <code>android-sdk-platform-tools-common</code> on Debian and Ubuntu or <code>android-udev</code> on Arch Linux. Then reconnect the cable.</p></details>
+<details><summary>The installation was interrupted</summary><p id="cut-off">Don’t restart the phone, because its system is incomplete. Leave it in the fastbootd menu, plug the cable in again, repeat the <code>fastboot flash</code> line and go on from there. If the line with “Resizing” failed, first enter <code>fastboot getvar snapshot-update-status</code>. Only if the answer is <code>none</code>, remove the leftovers from the last firmware update with the <code>delete-logical-partition</code> command under <a href="#install">Install Type10 OS</a>, then repeat the <code>fastboot flash</code> line.</p></details>
+<details><summary>The new system does not start</summary><p>The first start can take 10 minutes. If “Can’t load Android system” appears, choose <em>Try again</em>. <em>Factory data reset</em> erases all data; after a first installation there is none to lose.</p><p>To write a different image, first open fastbootd: choose <em>Enter fastboot</em> in the phone’s menu, enter <code>fastboot reboot fastboot</code> from the bootloader, or enter <code>adb reboot fastboot</code>. Then write the previous image, if its security patch is not older than that of the installed version, or <a href="#stock">go back to the original software</a>.</p></details>
+<details><summary>Mobile data is on, but pages do not load</summary><p>Turn airplane mode on and off. If it happens again, open <em>Access Point Names</em> in the settings of the SIM card, tap the entry in use and set <em>APN protocol</em> to <em>IPv4</em>.</p></details>
+<details><summary>Other problems</summary><p>See the <a href="https://github.com/Type10-OS/titan2elite/issues?q=is%3Aissue">existing reports</a>, open a <a href="https://github.com/Type10-OS/titan2elite/issues/new?template=bug.yml">bug report</a> or ask in <a href="https://github.com/Type10-OS/titan2elite/discussions">Discussions</a>. All posts are public. Do not include complete log files, because they contain personal data.</p></details>
+</div>
+</section>
+
+<section id="limits" aria-labelledby="h-limits">
+<h2 id="h-limits">Limits and risks</h2>
+<ul class="list">
+  <li>Type10 OS is only for the Titan 2 Elite. It is not compatible with the Titan 2 or the Titan 2 Elite Pro.</li>
+  <li>Emergency calls are not verified. They have only been tested in a simulation.</li>
+  <li>Calls over 4G are experimental and can depend on the operator. Wi-Fi calling and eSIM are <a href="develop.html#roadmap">not supported yet</a>.</li>
+  <li>The bootloader stays unlocked, so someone with physical access could replace the system. Do not lock it while Type10 OS is installed, or the phone will not start. The screen lock is not affected.</li>
+  <li>Write only to the <code>system</code> partition. Writing to other partitions can permanently damage the phone.</li>
+  <li>The phone has no key combination for fastboot. If the system does not start and no menu appears, it may not be possible to recover the phone.</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="install.html">Install</a></li>
+      <li><a href="develop.html">Develop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="https://github.com/Type10-OS">Source</a></li>
+      <li><a href="https://github.com/Type10-OS/titan2elite/blob/main/PRIVACY.md">Privacy in Type10 OS</a></li>
+      <li><a href="https://github.com/Type10-OS/titan2elite/blob/main/SECURITY.md">Report a security problem</a></li>
+    </ul>
+    <div>
+      <p>Type10 OS is an unofficial build of LineageOS, used at your own risk. It is not affiliated with or supported by TYPE10 Media GmbH, LineageOS, Unihertz, Google, MediaTek, microG, TrebleDroid, Plektra or BlackBerry. All names and trademarks belong to their owners.</p>
+      <p>The project’s own code is under the MIT licence; its changes to Android are under Apache-2.0. Much of the code and text of this project was written with AI tools. This site uses no cookies or analytics.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/system.js"></script>
+</body>
+</html>

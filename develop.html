@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Develop Type10 OS</title>
+<meta name="description" content="How to contribute to Type10 OS, build it from source and fork it, with a list of open tasks.">
+<meta property="og:title" content="Develop Type10 OS">
+<meta property="og:image" content="https://type10.org/assets/share.png">
+<meta name="theme-color" content="#9bc8ea">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/MonaSansVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header><div class="wrap top">
+  <a class="brand" href="index.html" aria-label="Type10 OS home page">Type10 OS<i></i></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="install.html">Install</a></li>
+      <li><a href="develop.html" aria-current="page">Develop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="https://github.com/Type10-OS">Source</a></li>
+    </ul>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="sky"><div class="wrap page-head">
+  <h1>Develop</h1>
+  <p class="lead">Contribute to Type10 OS, build it from source, or fork it.</p>
+</div></div>
+
+<div class="wrap guide">
+<nav class="toc" aria-labelledby="h-toc">
+  <p id="h-toc">On this page</p>
+  <ul>
+    <li><a href="#roadmap">Contribute</a></li>
+    <li><a href="#start">Make a change</a></li>
+    <li><a href="#build">Build from source</a></li>
+    <li><a href="#own">Fork Type10 OS</a></li>
+    <li><a href="#where">Repositories</a></li>
+  </ul>
+</nav>
+
+<div class="text">
+<section id="roadmap" aria-labelledby="h-roadmap">
+<h2 id="h-roadmap">Contribute</h2>
+<p>The following tasks are open. Before starting a large one, post in <a href="https://github.com/Type10-OS/titan2elite/discussions">Discussions</a> to avoid duplicate work.</p>
+
+<h3>Testing</h3>
+<ul class="list">
+  <li><a href="install.html">Installation</a> from a Windows or macOS computer</li>
+  <li>Unlocking the bootloader on firmware V02.00.09</li>
+  <li>GPS, dual SIM, sensors, infrared transmitter and FM receiver</li>
+</ul>
+<p>Please submit results as a <a href="https://github.com/Type10-OS/titan2elite/issues/new?template=test-report.yml">test report</a>, even if everything works.</p>
+
+<h3>Features</h3>
+<ul class="list">
+  <li>Wi-Fi calling and video calls, in <a class="nb" href="https://github.com/Type10-OS/open-mediatek-ims">open-mediatek-ims</a></li>
+  <li>An app to manage eSIM profiles</li>
+  <li>System updates without a computer</li>
+  <li>An FM radio app, for example based on <a href="https://github.com/LineageOS/android_packages_apps_FMRadio">LineageOS’s FM Radio</a></li>
+  <li>Support for <a href="https://github.com/Type10-OS/titan2elite/blob/main/rom/device/unihertz/titan2elite-common/README.md#a-second-model">related Titan models</a></li>
+  <li>Support for <a href="https://github.com/Type10-OS/open-physical-keyboard/blob/main/docs/port.md">other phones with physical keyboards</a> in open-physical-keyboard</li>
+</ul>
+
+<h3>Known issues</h3>
+<ul class="list">
+  <li>The camera preview can flash green when the camera app opens or switches lenses.</li>
+  <li>The NFC chip occasionally resets, then recovers by itself.</li>
+  <li>On some networks, mobile data connects but pages do not load. Turning airplane mode on and off restores the connection.</li>
+</ul>
+
+<h3>Code review</h3>
+<p>Emergency calls have only been tested in a simulation. Reviews of the calling code by developers with experience in Android telephony are welcome. Do not call emergency numbers for testing.</p>
+</section>
+
+<section id="start" aria-labelledby="h-start">
+<h2 id="h-start">Make a change</h2>
+<p>Many changes, such as those to settings, key layouts or documentation, require neither the phone nor a full build. Run the checks on Linux before opening a pull request:</p>
+<pre tabindex="0"><code>git clone https://github.com/Type10-OS/titan2elite
+cd titan2elite
+scripts/test/all.sh</code></pre>
+<p>Limit each pull request to one subject and describe how it was tested. State whether AI tools were used. Code taken from Unihertz or MediaTek software cannot be accepted. <a href="https://github.com/Type10-OS/titan2elite/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> contains the full guidelines and lists the packages required for the checks.</p>
+</section>
+
+<section id="build" aria-labelledby="h-build">
+<h2 id="h-build">Build from source</h2>
+<p>A full build needs a Linux computer with about 400&nbsp;GB of free space. Google recommends 64&nbsp;GB of memory. The first build takes many hours.</p>
+<p>The <a href="https://github.com/Type10-OS/titan2elite/blob/main/docs/build.md">build guide</a> covers everything from downloading the source to checking the image. A build can be <a href="https://github.com/Type10-OS/titan2elite/blob/main/docs/build.md#try-an-image-without-installing-it">tested on the phone</a> without replacing the installed system.</p>
+</section>
+
+<section id="own" aria-labelledby="h-own">
+<h2 id="h-own">Fork Type10 OS</h2>
+<p>Anyone can modify Type10 OS and publish it under a different name. The <a href="https://github.com/Type10-OS/titan2elite/blob/main/docs/fork.md">fork guide</a> shows where to change the included apps, default settings, key layouts and name.</p>
+<p>Each fork needs its own signing keys. Keep a backup of them: phones only accept updates signed with the same keys.</p>
+<p>Public forks on GitHub are listed on the <a href="community.html#forks">community page</a>. New maintainers for Type10 OS are also welcome.</p>
+</section>
+
+<section id="where" aria-labelledby="h-where">
+<h2 id="h-where">Repositories</h2>
+<dl class="index">
+  <div><dt><a href="https://github.com/Type10-OS/titan2elite">titan2elite</a></dt><dd>The complete system for the Titan 2 Elite</dd></div>
+  <div><dt><a class="nb" href="https://github.com/Type10-OS/open-physical-keyboard">open-physical-keyboard</a></dt><dd>Swipe gestures, key shortcuts and keyboard backlight, for Android phones with a physical keyboard</dd></div>
+  <div><dt><a class="nb" href="https://github.com/Type10-OS/open-mediatek-ims">open-mediatek-ims</a></dt><dd>4G calls on phones with a MediaTek chip (experimental)</dd></div>
+</dl>
+</section>
+</div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="install.html">Install</a></li>
+      <li><a href="develop.html">Develop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="https://github.com/Type10-OS">Source</a></li>
+      <li><a href="https://github.com/Type10-OS/titan2elite/blob/main/PRIVACY.md">Privacy in Type10 OS</a></li>
+      <li><a href="https://github.com/Type10-OS/titan2elite/blob/main/SECURITY.md">Report a security problem</a></li>
+    </ul>
+    <div>
+      <p>Type10 OS is an unofficial build of LineageOS, used at your own risk. It is not affiliated with or supported by TYPE10 Media GmbH, LineageOS, Unihertz, Google, MediaTek, microG, TrebleDroid, Plektra or BlackBerry. All names and trademarks belong to their owners.</p>
+      <p>The project’s own code is under the MIT licence; its changes to Android are under Apache-2.0. Much of the code and text of this project was written with AI tools. This site uses no cookies or analytics.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
