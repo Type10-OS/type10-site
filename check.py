@@ -20,7 +20,8 @@ NAMES = (MAY_ASK, 'https://github.com/', 'http://www.w3.org/')   # may appear in
 
 # The rule in each page that keeps the browser from asking other servers.
 POLICY = "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'"
-POLICIES = {'community.html': POLICY.replace("connect-src 'none'", f'connect-src {MAY_ASK[:-1]}'),
+ASKING = POLICY.replace("connect-src 'none'", f'connect-src {MAY_ASK[:-1]}')
+POLICIES = {'community.html': ASKING, 'install.html': ASKING,
             '404.html': POLICY.replace("base-uri 'none'", "base-uri 'self'")}
 
 # Commands that unlock, write or erase. They stand only in install.html, as in docs/install.md of the system.

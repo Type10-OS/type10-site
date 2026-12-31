@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'">
 <title>Install Type10 OS</title>
 <meta name="description" content="How to install Type10 OS on a Titan 2 Elite from Windows, macOS or Linux, update it, and go back to the original software.">
 <meta property="og:title" content="Install Type10 OS">
@@ -32,7 +32,7 @@
 <div class="sky"><div class="wrap page-head">
   <h1>Install Type10 OS</h1>
   <p class="lead">For the Titan 2 Elite with a QWERTY keyboard and firmware V02.00.09. Installation requires a computer and a USB data cable.</p>
-  <p class="actions"><a class="button" href="https://github.com/Type10-OS/titan2elite/releases">Download</a></p>
+  <p class="actions"><a class="button" href="https://github.com/Type10-OS/titan2elite/releases">Download</a> <span id="release" role="status"></span></p>
 </div></div>
 
 <div class="wrap guide">
@@ -207,6 +207,7 @@
     </div>
   </div>
 </footer>
+<script src="js/release.js" defer></script>
 <script src="js/system.js"></script>
 </body>
 </html>

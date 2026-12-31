@@ -3,8 +3,9 @@
  *
  * The shape, the lights and the labels are made here in code; data-home="FILE" on the element
  * names the screenshot on the display. The live phone starts in the same pose as the picture and
- * blends into it only when it is complete, so the change cannot be seen. If anything fails, the
- * picture stays. Nothing that is typed leaves the page.
+ * blends into it only when it is complete, so that only the time appears: the visitor's own, which
+ * neither picture contains. If anything fails, the picture stays. Nothing that is typed leaves the
+ * page.
  *
  * Units are millimetres. x points right and y up, both from the centre of the phone; z points
  * out of the front. Places on the phone are given as in a drawing: y from the top edge down.
@@ -171,9 +172,28 @@
     return g.canvas;
   }
 
+  // The time in the visitor's zone, with 12 or 24 hours as set there, and the date in the language of the page.
+  const { hour12 } = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions();
+  const clock = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hourCycle: hour12 ? 'h12' : 'h23' });
+  const calendar = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const time = () => clock.formatToParts().filter((p) => /hour|minute/.test(p.type)).map((p) => p.value).join(':');
+
+  function drawTime(g, font, x, y) {               // in the status bar
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.font = `500 34px ${font}`; g.fillText(time(), x, y);
+  }
+
+  function drawHome(g, font, picture, withTime) {
+    g.drawImage(picture, 0, 0, SCREEN.px, SCREEN.py);
+    if (!withTime) return;
+    drawTime(g, font, 140, 73);
+    g.textAlign = 'center';
+    g.fillStyle = '#a8f0fa'; g.font = `300 164px ${font}`; g.fillText(time(), SCREEN.px / 2, 505);
+    g.fillStyle = '#fff'; g.font = `400 32px ${font}`; g.fillText(calendar.format(), SCREEN.px / 2, 558);
+  }
+
   function drawStatusBar(g, font) {
-    g.fillStyle = g.strokeStyle = '#fff';
-    g.textAlign = 'left'; g.font = `500 38px ${font}`; g.fillText('10:00', 152, 94);
+    drawTime(g, font, 152, 93);
+    g.strokeStyle = '#fff';
     g.beginPath(); g.moveTo(906, 94); g.arc(906, 94, 34, rad(-135), rad(-45)); g.closePath(); g.fill();   // Wi-Fi
     roundRect(g, 954, 64, 50, 28, 8); g.lineWidth = 4; g.stroke();                                        // battery
     roundRect(g, 960, 70, 32, 16, 3); g.fill(); g.fillRect(1008, 72, 4, 12);
@@ -530,10 +550,16 @@
     let note = null;                               // null while the home screen is shown
     function draw() {
       if (note !== null) drawNote(display, font, note);
-      else display.drawImage(home, 0, 0, SCREEN.px, SCREEN.py);
+      else drawHome(display, font, home, !fixed);
       drawCameraHole(display);
       displayTexture.needsUpdate = true;
       wake();
+    }
+    let minute = 0;                                // timer of the next minute
+    function tick() {
+      draw();
+      clearTimeout(minute);
+      minute = setTimeout(tick, 60000 - Date.now() % 60000 + 20);
     }
     function setNote(text) { note = text === null ? null : text.slice(-2000); draw(); }
 
@@ -741,10 +767,10 @@
       visible = entry.isIntersecting;
       if (visible) wake(); else sleep();
     });
-    document.addEventListener('visibilitychange', () => (document.hidden ? sleep() : wake()), { signal });
+    document.addEventListener('visibilitychange', () => (document.hidden ? sleep() : tick()), { signal });
     reduced.addEventListener('change', wake, { signal });
     function stop() {
-      sleep(); listeners.abort(); sizes.disconnect(); views.disconnect();
+      sleep(); clearTimeout(minute); listeners.abort(); sizes.disconnect(); views.disconnect();
       trash.forEach((thing) => thing.dispose());
       canvas.remove(); copy?.canvas.remove();
     }
@@ -752,7 +778,7 @@
 
     try {
       resize();
-      draw();
+      tick();
       if (camera.userData.distance) render();      // an error of the shader shows here, before the picture goes
     } catch (error) { stop(); throw error; }
     sizes.observe(element); views.observe(element);
@@ -772,7 +798,8 @@
       if (!context) return;
       const home = new Image();
       home.src = element.dataset.home;
-      const [THREE] = await Promise.all([import(THREE_URL), home.decode()]);
+      const letters = document.fonts.load(`300 1em ${getComputedStyle(element).fontFamily}`).catch(() => {});
+      const [THREE] = await Promise.all([import(THREE_URL), home.decode(), letters]);
       canvas.tabIndex = 0;
       canvas.setAttribute('role', 'application');
       canvas.setAttribute('aria-label', 'Live drawing of the phone. Letters that you type appear on its display, Escape clears them.');
