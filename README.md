@@ -12,7 +12,7 @@ The pages at https://type10.org. Plain HTML, CSS and a few small scripts: no bui
 | `js/release.js` | Shows the latest release in `install.html`, read from GitHub |
 | `js/system.js` | Preselects the visitor's system in `install.html`. The choice itself is HTML and CSS |
 | `js/phone.js`, `vendor/` | The live phone, and the pinned library it uses with its licence |
-| `assets/` | Typeface with its licence, drawings, `share.png` for link previews, and [screenshots](assets/screens/LIST.md). `home.webp` is the screen that the live phone shows; it contains no time, because `js/phone.js` draws the current one. `phone.webp` is the live phone at rest, drawn with `?still` once on black and once on white, which gives the transparent ground; create it again if its look changes |
+| `assets/` | Typeface with its licence, drawings, `share.png` for link previews, and [screenshots](assets/screens/LIST.md). `screen.webp` is the screen that the live phone shows; it contains no time, because `js/phone.js` draws the current one. `titan2elite.webp` is the live phone at rest, drawn with `?still` once on black and once on white, which gives the transparent ground; create it again if its look changes, under a new name, because browsers keep the old file for a while |
 | `CNAME`, `.nojekyll` | For GitHub Pages: the address, and that the files are served as they are |
 | `check.py` | Checks the site |
 
